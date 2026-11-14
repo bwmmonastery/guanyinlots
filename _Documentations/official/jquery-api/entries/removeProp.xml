@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<entry type="method" name="removeProp" return="jQuery">
+  <title>.removeProp()</title>
+  <signature>
+    <added>1.6</added>
+    <argument name="propertyName" type="String">
+      <desc>The name of the property to remove.</desc>
+    </argument>
+  </signature>
+  <desc>Remove a property for the set of matched elements.</desc>
+  <longdesc>
+    <p>The <code>.removeProp()</code> method removes properties set by the <code><a href="/prop/">.prop()</a></code> method.</p>
+    <p><strong>Note:</strong>This method should not be used to remove built-in (native) properties such as "checked", "disabled", "selected", or others. This can lead to unexpected behavior.</p>
+    <p>It's almost always better to use <code><a href="/prop/">.prop()</a></code> to set native properties to <code>false</code> instead of removing them.</p>
+  </longdesc>
+  <note id="prop-memory-leaks" type="additional"/>
+  <example>
+    <desc>Set a numeric property on a paragraph and then remove it. </desc>
+    <code><![CDATA[
+para = $( "p" );
+para
+  .prop( "luggageCode", 1234 )
+  .append( "The secret luggage code is: ", String( para.prop( "luggageCode" ) ), ". " )
+  .removeProp( "luggageCode" )
+  .append( "Now the secret luggage code is: ", String( para.prop( "luggageCode" ) ), ". " );
+]]></code>
+    <css><![CDATA[
+  img {
+    padding: 10px;
+  }
+  div {
+    color: red;
+    font-size: 24px;
+  }
+]]></css>
+    <html><![CDATA[
+  <p></p>
+]]></html>
+  </example>
+  <category slug="attributes"/>
+  <category slug="manipulation/general-attributes"/>
+  <category slug="version/1.6"/>
+</entry>

@@ -1,0 +1,21 @@
+# Claude Code per-machine state
+.claude/settings.local.json
+
+# secrets
+.env
+.env.*
+
+# editor
+.idea/
+
+# scratch and build output
+node_modules/
+__pycache__/
+.venv/
+tmp/
+.cache/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

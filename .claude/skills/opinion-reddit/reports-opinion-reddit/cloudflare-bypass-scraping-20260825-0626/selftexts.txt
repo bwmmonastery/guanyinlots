@@ -1,0 +1,89 @@
+=== SELFTEXT 1t4f9sx ===
+TITLE: How I built a persistent browser profile system that survives Cloudflare and DataDome — open source
+SUBREDDIT: r/scrapingtheweb
+AUTHOR: joao_sobhie
+SCORE: 4  COMMENTS: 7
+---
+Most anti-bot solutions get defeated by the same thing: a fresh browser with no history, no fingerprint consistency, no real user behavior.
+
+The approach that actually works: persistent profiles that age.
+
+Built Abrasio, a stealth Chromium layer where each profile stores its own fingerprint, localStorage, cookies and history. Profiles live in S3 and get reused across requests. A profile that has visited 50 sites over 3 weeks behaves fundamentally differently than a fresh headless browser — and that's what gets you through DataDome, Cloudflare Turnstile and similar systems.
+
+It sits inside MarkUDown as the third fallback layer: 
+Cheerio → Playwright → Abrasio
+
+The escalation is automatic — simple sites never touch the stealth layer.
+
+Also built MCP support so AI agents can use the whole thing directly.
+
+Open source: https://github.com/Scrape-Technology/abrasio-sdk 
+Website: https://scrapetechnology.com/abrasio 
+MarkUDown: https://github.com/Scrape-Technology/MarkUDown-Engine 
+
+Curious what anti-bot systems you're all running into most.
+
+=== SELFTEXT 1k6wmmh ===
+TITLE: I built a Python framework for testing, stealth, and CAPTCHA-bypass
+SUBREDDIT: r/Python
+AUTHOR: SeleniumBase
+SCORE: 41  COMMENTS: 11
+---
+Regular Selenium didn't have all the features I needed (like testing and stealth), so I built a framework around it.
+
+GitHub: https://github.com/seleniumbase/SeleniumBase
+
+I added two different stealth modes along the way:
+
+* UC Mode \- (which works by modifying Chromedriver) - First released in 2022.
+* CDP Mode \- (which works by using the CDP API) - First released in 2024.
+
+The testing components have been around for much longer than that, as the framework integrates with `pytest` as a plugin. (Most examples in the SeleniumBase/examples/ folder still run with `pytest`, although many of the newer examples for stealth run with raw `python`.)
+
+Both async and non-async formats are supported. (See the full list)
+
+A few stealth examples:
+
+1: Google Search - (Avoids reCAPTCHA) - Uses regular UC Mode.
+
+ from seleniumbase import SB
+ 
+ with SB(test=True, uc=True) as sb:
+ sb.open("https://google.com/ncr")
+ sb.type('[title="Search"]', "SeleniumBase GitHub page\n")
+ sb.click('[href*="github.com/seleniumbase/"]')
+ sb.save_screenshot_to_logs() # ./latest_logs/
+ print(sb.get_page_title())
+
+2: Indeed Search - (Avoids Cloudflare) - Uses CDP Mode from UC Mode.
+
+ from seleniumbase import SB
+ 
+ with SB(uc=True, test=True) as sb:
+ url = "https://www.indeed.com/companies/search"
+ sb.activate_cdp_mode(url)
+ sb.sleep(1)
+ sb.uc_gui_click_captcha()
+ sb.sleep(2)
+ company = "NASA Jet Propulsion Laboratory"
+ sb.press_keys('input[data-testid="company-search-box"]', company)
+ sb.click('button[type="submit"]')
+ sb.click('a:contains("%s")' % company)
+ sb.sleep(2)
+ print(sb.get_text('[data-testid="AboutSection-section"]'))
+
+3: Glassdoor - (Avoids Cloudflare) - Uses CDP Mode from UC Mode.
+
+ from seleniumbase import SB
+ 
+ with SB(uc=True, test=True) as sb:
+ url = "https://www.glassdoor.com/Reviews/index.htm"
+ sb.activate_cdp_mode(url)
+ sb.sleep(1)
+ sb.uc_gui_click_captcha()
+ sb.sleep(2)
+
+More examples can be found from the GitHub page. (Stars are welcome! ⭐)
+
+There's also a pure CDP stealth format that doesn't use Selenium at all (by going directly through the CDP API). Example of that.
+
