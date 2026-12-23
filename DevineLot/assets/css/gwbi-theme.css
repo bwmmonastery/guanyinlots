@@ -44,9 +44,37 @@ html .lang-toggle a { padding: 6px 14px; border-radius: 50rem; font-family: var(
 html .lang-toggle a:hover { color: var(--gwbi-gold-deep); background: rgba(167, 129, 26, 0.14); }
 html .lang-toggle a.active { background: var(--gwbi-gold-deep); color: var(--gwbi-white); }
 
+/* ---------- Logo header: same lockup as the lot pages (lots/assets/lots.css) ---------- */
+body .brand { display: inline-flex; align-items: center; gap: 14px; text-align: center; line-height: 1; text-decoration: none; }
+body .brand img { display: block; height: auto; }
+body .brand .brand-logo { width: 70px; }
+body .brand-name { display: inline-block; }
+body .brand-name img { width: 0; min-width: 100%; }   /* the characters stretch to exactly the width of the line below them */
+body .brand-sub { display: block; margin-top: 6px; font-family: var(--gwbi-font-display); font-size: 1.125rem; font-weight: var(--gwbi-weight-regular); letter-spacing: 0; white-space: nowrap; color: var(--gwbi-gold-deep); }
+body .site-header { background: var(--gwbi-paper); border-bottom: var(--gwbi-hairline) solid var(--gwbi-line-soft); }
+body .site-header .wrap { display: flex; align-items: center; max-width: 974px; margin: 0 auto; padding: 6px 16px; }   /* 974 = the steps + statue columns on index1.html */
+body .site-header ~ .lang-toggle-fixed { top: 24px !important; }   /* centred on the header; lang.js sets an inline top */
+body .site-header + .bg { height: auto; min-height: calc(100% - 89px); display: flex; }
+body .site-header + .bg > .container { height: auto !important; display: flex; }
+body .site-header + .bg .row { height: auto !important; flex: 1; }
+@media (max-width: 430px) {   /* leave room for the language switch */
+  body .site-header .brand { gap: 10px; }
+  body .site-header .brand .brand-logo { width: 58px; }
+  body .site-header .brand-sub { font-size: 0.875rem; }
+  body .site-header .wrap { min-height: 88px; }
+}
+/* index1.html on phones and tablets: the statue picture opens the page and already carries the logo and 观音签,
+   so the bar is left out and only the English name is added below them */
+body .art-name { display: none; }
+@media (max-width: 991px) {
+  body .site-header:has(+ .flow) { display: none; }
+  body .site-header:has(+ .flow) ~ .lang-toggle-fixed { top: 12px !important; }
+  body .art-name { display: block; position: absolute; top: 28.6%; left: 0; width: 23cqw; margin: 0; text-align: center; font-family: var(--gwbi-font-display); font-size: 3.7cqw; line-height: 1.15; color: #C6A27A; }
+}
+
 /* ---------- about.html (Mentor template) ---------- */
 body #header {
-  height: var(--gwbi-space-3);
+  height: 89px;
   padding: 0;
   display: flex;
   align-items: center;
@@ -61,7 +89,11 @@ body #header .logo {
   letter-spacing: 0.04em;
   text-transform: none;
 }
-body #header .logo a { color: var(--gwbi-gold); }
+body #header .logo { margin-bottom: 0; line-height: 1; }
+body #header .logo .brand img { max-height: none; }
+body #header ~ #main .breadcrumbs { margin-top: 89px; }
+body .mobile-nav-toggle { top: 32px; }
+body .mobile-nav-active .mobile-nav-toggle { top: 17px; }
 body .nav-menu a,
 body .nav-menu .active > a,
 body .nav-menu li:hover > a {
