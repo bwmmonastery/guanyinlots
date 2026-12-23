@@ -38,11 +38,11 @@ body .btn-danger:not(:disabled):not(.disabled):active {
 body .btn-danger:hover,
 body .btn-danger:focus { border-color: var(--gwbi-gold); background: var(--gwbi-gold); box-shadow: none; color: var(--gwbi-white); }
 
-/* Language switch (drawn by assets/js/lang.js): square, hairline, caps */
-html .lang-toggle { padding: 0; border: var(--gwbi-hairline) solid var(--gwbi-ink); border-radius: 0; background: var(--gwbi-paper); box-shadow: none; }
-html .lang-toggle a { padding: 7px 14px; border-radius: 0; font-family: var(--gwbi-font-text); font-size: 0.75rem; letter-spacing: 0.2em; color: var(--gwbi-ink); }
-html .lang-toggle a:hover { color: var(--gwbi-gold-deep); }
-html .lang-toggle a.active { background: var(--gwbi-ink); color: var(--gwbi-paper); }
+/* Language switch (drawn by assets/js/lang.js): frosted pill over the page, gold for the current language */
+html .lang-toggle { gap: 2px; padding: 4px; border: var(--gwbi-hairline) solid rgba(167, 129, 26, 0.45); border-radius: 50rem; background: rgba(249, 248, 244, 0.85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); }
+html .lang-toggle a { padding: 6px 14px; border-radius: 50rem; font-family: var(--gwbi-font-text); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--gwbi-gold-deep); }
+html .lang-toggle a:hover { color: var(--gwbi-gold-deep); background: rgba(167, 129, 26, 0.14); }
+html .lang-toggle a.active { background: var(--gwbi-gold-deep); color: var(--gwbi-white); }
 
 /* ---------- about.html (Mentor template) ---------- */
 body #header {
@@ -237,7 +237,8 @@ body .flow-cta .btn {
 body .flow-cta .btn:hover:not(:disabled),
 body .flow-cta .btn:focus:not(:disabled) { border-color: var(--gwbi-gold); background: var(--gwbi-gold); box-shadow: none; color: var(--gwbi-white); }
 body .flow-cta .btn:disabled { opacity: 0.5; }
-body .counter-box { font-family: var(--gwbi-font-display); color: var(--gwbi-white); }
+body .swipe-hint { display: none; }
+body .page-footer { font-size: 0.875rem; color: var(--gwbi-stone-600); }
 
 @media (max-width: 991px) {
   body .flow-cta { background: rgba(249, 248, 244, 0.97); border-top: var(--gwbi-hairline) solid var(--gwbi-line-soft); box-shadow: none; }
@@ -294,7 +295,6 @@ body .counter-box { font-family: var(--gwbi-font-display); color: var(--gwbi-whi
   body .flow-steps .step-list strong { font-size: 1.25rem; }
   body .flow-steps .sub-toggle { padding: 8px 0; font-size: 0.75rem; }
   body .flow-steps .sub-list { padding-left: 14px; font-size: 0.75rem; }
-  body .counter-box { font-size: 1.25rem; left: 8%; }
 }
 
 /* ---------- index1.html on phones and tablets: statue on top, steps below ----------
@@ -355,5 +355,43 @@ body .counter-box { font-family: var(--gwbi-font-display); color: var(--gwbi-whi
   body .flow-cta .btn:hover:not(:disabled),
   body .flow-cta .btn:focus:not(:disabled) { border-color: var(--gwbi-gold); background: var(--gwbi-gold); color: var(--gwbi-white); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
   body .flow-cta .btn:disabled { opacity: 0.75; }
-  body .counter-box { left: 4%; right: auto; top: 8px; }   /* top left, clear of the language switch */
+  body .swipe-hint:not([hidden]) {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    z-index: 995;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: calc(100% - 136px);         /* clear of the back-to-top button */
+    padding: 8px 20px 12px;
+    transform: translateX(-50%);
+    border: var(--gwbi-hairline) solid var(--gwbi-gold);
+    border-radius: 24px;
+    background: rgba(249, 248, 244, 0.94);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    font-family: var(--gwbi-font-text);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--gwbi-gold-deep);
+  }
+  /* Start screen: right below the statue; sticks to the bottom edge when the statue fills the screen.
+     Points down to the steps. */
+  body .swipe-hint-start:not([hidden]) {
+    position: sticky;
+    left: auto;
+    order: 1;                              /* after the statue, before the steps */
+    align-self: center;
+    transform: none;
+  }
+  /* Both pills hop straight up twice, then rest. Uses translate, so each keeps its own transform. */
+  body .swipe-hint:not([hidden]) { animation: swipe-hint-hop 2.8s ease-in-out 0.8s infinite; }
+  @keyframes swipe-hint-hop {
+    0%, 16%, 32%, 100% { translate: 0 0; }
+    8% { translate: 0 -12px; }
+    24% { translate: 0 -7px; }
+  }
+  @media (prefers-reduced-motion: reduce) { body .swipe-hint:not([hidden]) { animation: none; } }
+  body .page-footer { background: #231610; color: var(--gwbi-paper); }   /* carries on the dark ground above */
 }
