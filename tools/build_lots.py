@@ -67,7 +67,7 @@ def verse(items):
     return grid + lines(items[4:])
 
 
-def page(title, body, depth_css="assets/lots.css?v=21", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
+def page(title, body, depth_css="assets/lots.css?v=22", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
     # Bootstrap loads before lots.css so the sheet styles keep the last word
     bootstrap_css = '<link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">\n' if bootstrap else ""
     return f"""<!doctype html>
