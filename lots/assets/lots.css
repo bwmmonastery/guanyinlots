@@ -156,6 +156,7 @@ a { color: var(--red); }
 .items .k::after { content: "："; }
 .sheet-en .items { columns: 2 190px; column-gap: 24px; }
 .sheet-en .items li { break-inside: avoid; }
+.sheet-en .items .k { font-weight: 700; }
 .sheet-en .items .k::after { content: ": "; white-space: pre; }
 
 /* 5. Page number */
@@ -351,6 +352,7 @@ html .lang-toggle a.active { background: var(--gwbi-gold-deep); color: var(--gwb
 
 .source, footer { color: var(--gwbi-stone-500); }
 footer { padding: var(--gwbi-space-2) 0 var(--gwbi-space-4); }
+.footer-contact { margin: 8px 0 0; }
 
 @media (max-width: 600px) {
   .hero h1 { font-size: var(--gwbi-text-display-xl-sm); }
