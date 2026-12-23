@@ -321,7 +321,8 @@ html .lang-toggle a.active { background: var(--gwbi-gold-deep); color: var(--gwb
 
 .source, footer { color: var(--gwbi-stone-500); }
 footer { padding: var(--gwbi-space-2) 0 var(--gwbi-space-4); }
-.footer-contact { margin: 8px 0 0; }
+.footer-contact { margin: 8px 0 0; color: #757270; }   /* quiet grey, still 4.5:1 on paper */
+.footer-contact a { color: inherit; }
 
 @media (max-width: 600px) {
   .hero h1 { font-size: var(--gwbi-text-display-xl-sm); }

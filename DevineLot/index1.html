@@ -346,7 +346,7 @@ img {
 
   <script src="assets/js/lang.js"></script>
   <script src="assets/js/scroll-top.js"></script>
-  <link rel="stylesheet" href="assets/css/gwbi-theme.css?v=6"><!-- GWBI design system; remove to restore the old look -->
+  <link rel="stylesheet" href="assets/css/gwbi-theme.css?v=9"><!-- GWBI design system; remove to restore the old look -->
   <link rel="stylesheet" href="assets/css/mantra-scroll.css">
 </head>
 <body>
@@ -626,6 +626,7 @@ img {
 	}
 
 	function updateFlow() {
+		$("#flowCta").toggleClass("is-ready", flowState === "drawn"); // light sweep: a lot is waiting to be read
 		if (flowState === "shaking") {
 			setCta("Shaking...", "摇签中...", true);
 		} else if (flowState === "drawn") {

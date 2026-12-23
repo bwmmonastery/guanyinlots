@@ -237,9 +237,24 @@ body .flow-cta .btn {
 body .flow-cta .btn:hover:not(:disabled),
 body .flow-cta .btn:focus:not(:disabled) { border-color: var(--gwbi-gold); background: var(--gwbi-gold); box-shadow: none; color: var(--gwbi-white); }
 body .flow-cta .btn:disabled { opacity: 0.5; }
+/* Lot drawn: a slice of light sweeps left to right across the button, then rests, to invite the tap */
+body .flow-cta .btn.is-ready { --sweep-edge: rgba(205, 165, 27, 0.35); --sweep-core: rgba(255, 226, 150, 0.5); position: relative; isolation: isolate; overflow: hidden; }
+body .flow-cta .btn.is-ready::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--sweep-edge) 30%, var(--sweep-core) 50%, var(--sweep-edge) 70%, transparent);
+  transform: translateX(-130%) skewX(-20deg);
+  animation: cta-sweep 2.6s ease-in-out infinite;
+  z-index: -1;                             /* behind the label, so the words stay solid */
+  pointer-events: none;
+}
+@keyframes cta-sweep { 55%, 100% { transform: translateX(300%) skewX(-20deg); } }
+@media (prefers-reduced-motion: reduce) { body .flow-cta .btn.is-ready::after { animation: none; } }
 body .swipe-hint { display: none; }
 body .page-footer { font-size: 0.875rem; color: var(--gwbi-stone-600); }
-body .page-footer .footer-contact { margin: 6px 0 0; }
+body .page-footer .footer-contact { margin: 6px 0 0; color: #757270; }   /* quiet grey, still 4.5:1 on paper */
 body .page-footer .footer-contact a { color: inherit; text-decoration: underline; }
 
 @media (max-width: 991px) {
@@ -357,6 +372,7 @@ body .page-footer .footer-contact a { color: inherit; text-decoration: underline
   body .flow-cta .btn:hover:not(:disabled),
   body .flow-cta .btn:focus:not(:disabled) { border-color: var(--gwbi-gold); background: var(--gwbi-gold); color: var(--gwbi-white); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
   body .flow-cta .btn:disabled { opacity: 0.75; }
+  body .flow-cta .btn.is-ready { --sweep-edge: rgba(255, 255, 255, 0.5); --sweep-core: rgba(255, 255, 255, 0.95); }   /* light button: white glint */
   body .swipe-hint:not([hidden]) {
     position: fixed;
     bottom: 16px;
@@ -395,5 +411,6 @@ body .page-footer .footer-contact a { color: inherit; text-decoration: underline
     24% { translate: 0 -7px; }
   }
   @media (prefers-reduced-motion: reduce) { body .swipe-hint:not([hidden]) { animation: none; } }
-  body .page-footer { background: #231610; color: var(--gwbi-paper); }   /* carries on the dark ground above */
+  body .page-footer { padding-bottom: 80px; background: #231610; color: var(--gwbi-paper); }   /* carries on the dark ground above */
+  body .page-footer .footer-contact { color: #A19E9B; }
 }
