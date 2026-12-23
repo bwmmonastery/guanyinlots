@@ -239,6 +239,8 @@ body .flow-cta .btn:focus:not(:disabled) { border-color: var(--gwbi-gold); backg
 body .flow-cta .btn:disabled { opacity: 0.5; }
 body .swipe-hint { display: none; }
 body .page-footer { font-size: 0.875rem; color: var(--gwbi-stone-600); }
+body .page-footer .footer-contact { margin: 6px 0 0; }
+body .page-footer .footer-contact a { color: inherit; text-decoration: underline; }
 
 @media (max-width: 991px) {
   body .flow-cta { background: rgba(249, 248, 244, 0.97); border-top: var(--gwbi-hairline) solid var(--gwbi-line-soft); box-shadow: none; }

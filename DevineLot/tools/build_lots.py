@@ -67,7 +67,7 @@ def verse(items):
     return grid + lines(items[4:])
 
 
-def page(title, body, depth_css="assets/lots.css?v=6", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
+def page(title, body, depth_css="assets/lots.css?v=8", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
     # Bootstrap loads before lots.css so the sheet styles keep the last word
     bootstrap_css = '<link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">\n' if bootstrap else ""
     return f"""<!doctype html>
@@ -96,6 +96,7 @@ def page(title, body, depth_css="assets/lots.css?v=6", lang_js="../assets/js/lan
 </main>
 <footer class="wrap">
   <a href="{MONASTERY_URL}">{both("BW Monastery", "吉祥宝聚寺")}</a>
+  <p class="footer-contact">{both("For any issues and feedback, please reach out to ", "如有任何问题或反馈，请联系 ")}<a href="mailto:web@bwm.org.sg">web@bwm.org.sg</a></p>
 </footer>
 </body>
 </html>
@@ -243,7 +244,7 @@ def lot_page(lot):
     en_sheet = sheet(
         "en", n,
         '<div class="banner-en"><span>Goddess Of Mercy Divine Lots</span></div>',
-        f'<span>Lot: <b>{n}</b></span><span class="gap"></span><span>Prophesy: <b>{escape(en["grade"])}</b></span>',
+        f'<span>Lot: <b>{n}</b></span><span class="gap"></span><span>Prophecy: <b>{escape(en["grade"])}</b></span>',
         [
             ("Lot Verse", f'<div class="verse">{lines(en["verse"])}</div>'),
             ("Interpret&shy;ation", lines(en["interpretation"])),
