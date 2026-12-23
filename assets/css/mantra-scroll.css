@@ -1,0 +1,124 @@
+/* ---------- index1.html: hanging scroll beside the statue, karaoke (KTV) style ----------
+   A paper scroll hangs in the empty dark space to the right of the statue. On load it unrolls downwards,
+   the characters drop in one by one from top to bottom in faded ink, then a karaoke highlight wipes down
+   through them one character at a time, holds, fades back and starts again (assets/js/mantra-scroll.js).
+   Chinese is written top to bottom and lit character by character; English is ordinary left-to-right
+   text in rows, lit word by word, each word wiping left to right.
+   Sizes are in % of the statue picture (cqw / cqh of .mantra-layer), so it scales with the statue. */
+
+.mantra-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;                     /* above the statue picture, below the flask (z-index 3) */
+  pointer-events: none;           /* never blocks the flask or the lot sticks */
+  container-type: size;
+}
+
+.mantra-scroll {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  width: 15cqw;
+  height: 58cqh;
+}
+html[lang="en"] .mantra-scroll { width: 24cqw; right: 3.5%; }   /* room for "Compassionate" on one line */
+
+/* Wooden rods with gold end caps; the top one stays put, the bottom one travels down as it unrolls */
+.mantra-scroll::before,
+.mantra-paper::after {
+  content: "";
+  position: absolute;
+  left: -1.6cqw;
+  right: -1.6cqw;
+  height: 1.5cqw;
+  border-radius: 0.75cqw;
+  background:
+    linear-gradient(90deg, #CDA51B 0 1.1cqw, transparent 1.1cqw calc(100% - 1.1cqw), #CDA51B calc(100% - 1.1cqw)),
+    linear-gradient(#6B4226, #3B2214);
+  box-shadow: 0 0.4cqw 1cqw rgba(0, 0, 0, 0.55);
+}
+.mantra-scroll::before { top: 0; z-index: 1; }
+.mantra-paper::after { bottom: -0.75cqw; }
+
+.mantra-paper {
+  position: absolute;
+  top: 0.75cqw;
+  left: 0;
+  right: 0;
+  height: calc(100% - 0.75cqw);
+  overflow: hidden;
+  border-left: 1px solid rgba(167, 129, 26, 0.6);
+  border-right: 1px solid rgba(167, 129, 26, 0.6);
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.12), transparent 18%, transparent 82%, rgba(0, 0, 0, 0.12)),
+    linear-gradient(#F3E7C9, #E8D7AE);
+  box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, 0.45);
+  animation: mantra-unroll 2.2s cubic-bezier(0.22, 0.8, 0.3, 1) 0.3s both;
+}
+
+/* The mantra, top to bottom, columns right to left */
+.mantra-text {
+  position: absolute;
+  inset: 4cqw 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  writing-mode: vertical-rl;
+  font-family: var(--gwbi-font-display, "Noto Serif SC", serif);
+  font-weight: 700;
+  text-align: center;
+}
+.mantra-text [data-lang="zh"] { font-size: 6.6cqw; line-height: 1; letter-spacing: 0.12em; }
+.mantra-text [data-lang="en"] {
+  writing-mode: horizontal-tb;    /* normal rows, left to right */
+  padding: 0 2cqw;
+  font-size: 3cqw;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+/* English words wipe left to right, like karaoke lyrics */
+.mantra-text [data-lang="en"] .mantra-ch {
+  background-image: linear-gradient(90deg, #A3160B 0 50%, #BBA785 50% 100%);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+}
+.mantra-text [data-lang="en"] .mantra-ch.is-lit { background-position: 0 0; }
+.mantra-col { display: block; }
+
+/* One character. Faded ink until the karaoke wipe passes; the wipe is a two-tone gradient behind
+   clipped text, slid from the dim half to the lit half, top to bottom. */
+.mantra-ch {
+  display: inline-block;
+  color: transparent;
+  background-image: linear-gradient(#A3160B 0 50%, #BBA785 50% 100%);
+  background-size: 100% 200%;
+  background-position: 0 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  transform: translateY(-0.6em);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.45s ease-out,
+    background-position var(--mantra-step, 0.35s) linear,
+    filter 0.3s ease-out;
+}
+.mantra-ch.is-in  { opacity: 1; transform: none; }
+.mantra-ch.is-lit {
+  background-position: 0 0;
+  filter: drop-shadow(0 0 0.18em rgba(205, 165, 27, 0.85));
+}
+/* The reset between rounds: everything fades back to faded ink together, not in a sweep */
+.mantra-text .is-resetting .mantra-ch { transition: background-position 0.6s ease-in, filter 0.6s ease-in; }
+
+@keyframes mantra-unroll {
+  from { height: 0; }
+  to   { height: calc(100% - 0.75cqw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mantra-paper { animation: none; }
+  .mantra-ch { opacity: 1; transform: none; transition: none; background-position: 0 0; }
+  .mantra-text [data-lang="en"] .mantra-ch { background-position: 0 0; }
+}

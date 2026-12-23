@@ -38,6 +38,7 @@ body{
   position: absolute;
   left: -12%;
   top: 60%;
+  margin-top: -14%;  /* the picture has extra room above the flask for its raised stick */
    z-index: 3;
 }
 
@@ -122,13 +123,9 @@ img {
   text-align: center;
 }
 
-.counter-box{
-  position: absolute;
-  font-size: 200%;  
-  color: white;
-  top: 0px;
-  left: 5%;
-  z-index:99;
+.page-footer {
+  padding: 16px;
+  text-align: center;
 }
 
 #test{
@@ -348,7 +345,9 @@ img {
 </style>
 
   <script src="assets/js/lang.js"></script>
-  <link rel="stylesheet" href="assets/css/gwbi-theme.css"><!-- GWBI design system; remove to restore the old look -->
+  <script src="assets/js/scroll-top.js"></script>
+  <link rel="stylesheet" href="assets/css/gwbi-theme.css?v=5"><!-- GWBI design system; remove to restore the old look -->
+  <link rel="stylesheet" href="assets/css/mantra-scroll.css">
 </head>
 <body>
 <img src="./assets/img/cloud.jpg" id= "test" width="100%" height="auto">
@@ -377,7 +376,7 @@ img {
 							<div>
 								<strong><span data-lang="en">State your question</span><span data-lang="zh">说明事项</span></strong>
 								<span data-lang="en">Confess sincerely to Guanyin Bodhisattva, stating clearly the question you wish to ask: “I, Disciple ... wish to ask for the compassionate guidance of Avalokiteshvara (state the matter)”</span>
-								<span data-lang="zh">诚心地向观音菩萨启白，明确地提出您的问题：<br>弟子。。。有一件事想请求观世音菩萨的慈悲引导「说明事项」</span>
+								<span data-lang="zh">诚心地向观音菩萨禀白，明确地提出您的问题；<br>弟子。。。有一件事想请求观世音菩萨的慈悲引导「说明事项」</span>
 								<div class="sub-accordion">
 									<button class="sub-toggle collapsed" type="button" data-toggle="collapse" data-target="#questionTips">
 										<span data-lang="en">Ask specific questions to get better results</span><span data-lang="zh">问题越具体，指引越明确</span>
@@ -396,8 +395,8 @@ img {
 							<span class="step-num">3</span>
 							<div>
 								<strong><span data-lang="en">Draw your lot</span><span data-lang="zh">求签</span></strong>
-								<span data-lang="en">Shake or click on the divination flask.</span>
-								<span data-lang="zh">摇动或单击签桶。</span>
+								<span data-lang="en">Shake or click on the divination flask. Once your lot appears, you can also click on the lot number to go straight to its explanation.</span>
+								<span data-lang="zh">摇动或单击签桶。签出现后，也可直接点击签号查看解签。</span>
 							</div>
 						</li>
 					</ol>
@@ -410,129 +409,152 @@ img {
 	</div>
 </aside>
 <div class="imageBanner" id="imgBanner" >
-	<div class="counter-box"> <span class="counter" id="counterValue">0</span>
-		<!--<h5>求签数据</h5>-->
-	</div>
    <div class="imageLeft">
-	  <img src="./assets/img/qian-tong.png?v=2" id="item" ontouchstart="touchstart()" onmousedown="mousedown()">
+	  <img src="./assets/img/qian-tong.webp?v=2" id="item" ontouchstart="touchstart()" onmousedown="mousedown()">
    </div>
    <div class="imageCentre">
-	  <img src="./assets/img/GuanYinWood.jpg">
+	  <img src="./assets/img/GuanYinLot.webp">
    </div>
+   <div class="mantra-layer">
+	  <div class="mantra-scroll">
+		 <div class="mantra-paper">
+			<p class="mantra-text">
+			   <span data-lang="en"><span class="mantra-col" data-split="words">Homage to the Great Compassionate Guanyin Bodhisattva</span></span>
+			   <span data-lang="zh"><span class="mantra-col">南无大慈大悲观世音菩萨</span></span>
+			</p>
+		 </div>
+	  </div>
+   </div>
+   <script src="assets/js/mantra-scroll.js"></script>
    <div class="qian-container" >
-	  <img src="./assets/img/qian/qian1.png" id="qian1" class="qian">
-	  <img src="./assets/img/qian/qian2.png" id="qian2" class="qian">
-	  <img src="./assets/img/qian/qian3.png" id="qian3" class="qian">
-	  <img src="./assets/img/qian/qian4.png" id="qian4" class="qian">
-	  <img src="./assets/img/qian/qian5.png" id="qian5" class="qian">
-	  <img src="./assets/img/qian/qian6.png" id="qian6" class="qian">
-	  <img src="./assets/img/qian/qian7.png" id="qian7" class="qian">
-	  <img src="./assets/img/qian/qian8.png" id="qian8" class="qian">
-	  <img src="./assets/img/qian/qian9.png" id="qian9" class="qian">
-	  <img src="./assets/img/qian/qian10.png" id="qian10" class="qian">
+	  <img src="./assets/img/qian/qian1.webp" loading="lazy" id="qian1" class="qian">
+	  <img src="./assets/img/qian/qian2.webp" loading="lazy" id="qian2" class="qian">
+	  <img src="./assets/img/qian/qian3.webp" loading="lazy" id="qian3" class="qian">
+	  <img src="./assets/img/qian/qian4.webp" loading="lazy" id="qian4" class="qian">
+	  <img src="./assets/img/qian/qian5.webp" loading="lazy" id="qian5" class="qian">
+	  <img src="./assets/img/qian/qian6.webp" loading="lazy" id="qian6" class="qian">
+	  <img src="./assets/img/qian/qian7.webp" loading="lazy" id="qian7" class="qian">
+	  <img src="./assets/img/qian/qian8.webp" loading="lazy" id="qian8" class="qian">
+	  <img src="./assets/img/qian/qian9.webp" loading="lazy" id="qian9" class="qian">
+	  <img src="./assets/img/qian/qian10.webp" loading="lazy" id="qian10" class="qian">
 	  
-	  <img src="./assets/img/qian/qian11.png" id="qian11" class="qian">
-	  <img src="./assets/img/qian/qian12.png" id="qian12" class="qian">
-	  <img src="./assets/img/qian/qian13.png" id="qian13" class="qian">
-	  <img src="./assets/img/qian/qian14.png" id="qian14" class="qian">
-	  <img src="./assets/img/qian/qian15.png" id="qian15" class="qian">
-	  <img src="./assets/img/qian/qian16.png" id="qian16" class="qian">
-	  <img src="./assets/img/qian/qian17.png" id="qian17" class="qian">
-	  <img src="./assets/img/qian/qian18.png" id="qian18" class="qian">
-	  <img src="./assets/img/qian/qian19.png" id="qian19" class="qian">
-	  <img src="./assets/img/qian/qian20.png" id="qian20" class="qian">	
+	  <img src="./assets/img/qian/qian11.webp" loading="lazy" id="qian11" class="qian">
+	  <img src="./assets/img/qian/qian12.webp" loading="lazy" id="qian12" class="qian">
+	  <img src="./assets/img/qian/qian13.webp" loading="lazy" id="qian13" class="qian">
+	  <img src="./assets/img/qian/qian14.webp" loading="lazy" id="qian14" class="qian">
+	  <img src="./assets/img/qian/qian15.webp" loading="lazy" id="qian15" class="qian">
+	  <img src="./assets/img/qian/qian16.webp" loading="lazy" id="qian16" class="qian">
+	  <img src="./assets/img/qian/qian17.webp" loading="lazy" id="qian17" class="qian">
+	  <img src="./assets/img/qian/qian18.webp" loading="lazy" id="qian18" class="qian">
+	  <img src="./assets/img/qian/qian19.webp" loading="lazy" id="qian19" class="qian">
+	  <img src="./assets/img/qian/qian20.webp" loading="lazy" id="qian20" class="qian">	
 
-	  <img src="./assets/img/qian/qian21.png" id="qian21" class="qian">
-	  <img src="./assets/img/qian/qian22.png" id="qian22" class="qian">
-	  <img src="./assets/img/qian/qian23.png" id="qian23" class="qian">
-	  <img src="./assets/img/qian/qian24.png" id="qian24" class="qian">
-	  <img src="./assets/img/qian/qian25.png" id="qian25" class="qian">
-	  <img src="./assets/img/qian/qian26.png" id="qian26" class="qian">
-	  <img src="./assets/img/qian/qian27.png" id="qian27" class="qian">
-	  <img src="./assets/img/qian/qian28.png" id="qian28" class="qian">
-	  <img src="./assets/img/qian/qian29.png" id="qian29" class="qian">
-	  <img src="./assets/img/qian/qian30.png" id="qian30" class="qian">	
+	  <img src="./assets/img/qian/qian21.webp" loading="lazy" id="qian21" class="qian">
+	  <img src="./assets/img/qian/qian22.webp" loading="lazy" id="qian22" class="qian">
+	  <img src="./assets/img/qian/qian23.webp" loading="lazy" id="qian23" class="qian">
+	  <img src="./assets/img/qian/qian24.webp" loading="lazy" id="qian24" class="qian">
+	  <img src="./assets/img/qian/qian25.webp" loading="lazy" id="qian25" class="qian">
+	  <img src="./assets/img/qian/qian26.webp" loading="lazy" id="qian26" class="qian">
+	  <img src="./assets/img/qian/qian27.webp" loading="lazy" id="qian27" class="qian">
+	  <img src="./assets/img/qian/qian28.webp" loading="lazy" id="qian28" class="qian">
+	  <img src="./assets/img/qian/qian29.webp" loading="lazy" id="qian29" class="qian">
+	  <img src="./assets/img/qian/qian30.webp" loading="lazy" id="qian30" class="qian">	
 
-	  <img src="./assets/img/qian/qian31.png" id="qian31" class="qian">
-	  <img src="./assets/img/qian/qian32.png" id="qian32" class="qian">
-	  <img src="./assets/img/qian/qian33.png" id="qian33" class="qian">
-	  <img src="./assets/img/qian/qian34.png" id="qian34" class="qian">
-	  <img src="./assets/img/qian/qian35.png" id="qian35" class="qian">
-	  <img src="./assets/img/qian/qian36.png" id="qian36" class="qian">
-	  <img src="./assets/img/qian/qian37.png" id="qian37" class="qian">
-	  <img src="./assets/img/qian/qian38.png" id="qian38" class="qian">
-	  <img src="./assets/img/qian/qian39.png" id="qian39" class="qian">
-	  <img src="./assets/img/qian/qian40.png" id="qian40" class="qian">	  
+	  <img src="./assets/img/qian/qian31.webp" loading="lazy" id="qian31" class="qian">
+	  <img src="./assets/img/qian/qian32.webp" loading="lazy" id="qian32" class="qian">
+	  <img src="./assets/img/qian/qian33.webp" loading="lazy" id="qian33" class="qian">
+	  <img src="./assets/img/qian/qian34.webp" loading="lazy" id="qian34" class="qian">
+	  <img src="./assets/img/qian/qian35.webp" loading="lazy" id="qian35" class="qian">
+	  <img src="./assets/img/qian/qian36.webp" loading="lazy" id="qian36" class="qian">
+	  <img src="./assets/img/qian/qian37.webp" loading="lazy" id="qian37" class="qian">
+	  <img src="./assets/img/qian/qian38.webp" loading="lazy" id="qian38" class="qian">
+	  <img src="./assets/img/qian/qian39.webp" loading="lazy" id="qian39" class="qian">
+	  <img src="./assets/img/qian/qian40.webp" loading="lazy" id="qian40" class="qian">	  
 	  
-	  <img src="./assets/img/qian/qian41.png" id="qian41" class="qian">
-	  <img src="./assets/img/qian/qian42.png" id="qian42" class="qian">
-	  <img src="./assets/img/qian/qian43.png" id="qian43" class="qian">
-	  <img src="./assets/img/qian/qian44.png" id="qian44" class="qian">
-	  <img src="./assets/img/qian/qian45.png" id="qian45" class="qian">
-	  <img src="./assets/img/qian/qian46.png" id="qian46" class="qian">
-	  <img src="./assets/img/qian/qian47.png" id="qian47" class="qian">
-	  <img src="./assets/img/qian/qian48.png" id="qian48" class="qian">
-	  <img src="./assets/img/qian/qian49.png" id="qian49" class="qian">
-	  <img src="./assets/img/qian/qian50.png" id="qian50" class="qian">	 
+	  <img src="./assets/img/qian/qian41.webp" loading="lazy" id="qian41" class="qian">
+	  <img src="./assets/img/qian/qian42.webp" loading="lazy" id="qian42" class="qian">
+	  <img src="./assets/img/qian/qian43.webp" loading="lazy" id="qian43" class="qian">
+	  <img src="./assets/img/qian/qian44.webp" loading="lazy" id="qian44" class="qian">
+	  <img src="./assets/img/qian/qian45.webp" loading="lazy" id="qian45" class="qian">
+	  <img src="./assets/img/qian/qian46.webp" loading="lazy" id="qian46" class="qian">
+	  <img src="./assets/img/qian/qian47.webp" loading="lazy" id="qian47" class="qian">
+	  <img src="./assets/img/qian/qian48.webp" loading="lazy" id="qian48" class="qian">
+	  <img src="./assets/img/qian/qian49.webp" loading="lazy" id="qian49" class="qian">
+	  <img src="./assets/img/qian/qian50.webp" loading="lazy" id="qian50" class="qian">	 
 
-	  <img src="./assets/img/qian/qian51.png" id="qian51" class="qian">
-	  <img src="./assets/img/qian/qian52.png" id="qian52" class="qian">
-	  <img src="./assets/img/qian/qian53.png" id="qian53" class="qian">
-	  <img src="./assets/img/qian/qian54.png" id="qian54" class="qian">
-	  <img src="./assets/img/qian/qian55.png" id="qian55" class="qian">
-	  <img src="./assets/img/qian/qian56.png" id="qian56" class="qian">
-	  <img src="./assets/img/qian/qian57.png" id="qian57" class="qian">
-	  <img src="./assets/img/qian/qian58.png" id="qian58" class="qian">
-	  <img src="./assets/img/qian/qian59.png" id="qian59" class="qian">
-	  <img src="./assets/img/qian/qian60.png" id="qian60" class="qian">
+	  <img src="./assets/img/qian/qian51.webp" loading="lazy" id="qian51" class="qian">
+	  <img src="./assets/img/qian/qian52.webp" loading="lazy" id="qian52" class="qian">
+	  <img src="./assets/img/qian/qian53.webp" loading="lazy" id="qian53" class="qian">
+	  <img src="./assets/img/qian/qian54.webp" loading="lazy" id="qian54" class="qian">
+	  <img src="./assets/img/qian/qian55.webp" loading="lazy" id="qian55" class="qian">
+	  <img src="./assets/img/qian/qian56.webp" loading="lazy" id="qian56" class="qian">
+	  <img src="./assets/img/qian/qian57.webp" loading="lazy" id="qian57" class="qian">
+	  <img src="./assets/img/qian/qian58.webp" loading="lazy" id="qian58" class="qian">
+	  <img src="./assets/img/qian/qian59.webp" loading="lazy" id="qian59" class="qian">
+	  <img src="./assets/img/qian/qian60.webp" loading="lazy" id="qian60" class="qian">
 	  
-	  <img src="./assets/img/qian/qian61.png" id="qian61" class="qian">
-	  <img src="./assets/img/qian/qian62.png" id="qian62" class="qian">
-	  <img src="./assets/img/qian/qian63.png" id="qian63" class="qian">
-	  <img src="./assets/img/qian/qian64.png" id="qian64" class="qian">
-	  <img src="./assets/img/qian/qian65.png" id="qian65" class="qian">
-	  <img src="./assets/img/qian/qian66.png" id="qian66" class="qian">
-	  <img src="./assets/img/qian/qian67.png" id="qian67" class="qian">
-	  <img src="./assets/img/qian/qian68.png" id="qian68" class="qian">
-	  <img src="./assets/img/qian/qian69.png" id="qian69" class="qian">
-	  <img src="./assets/img/qian/qian70.png" id="qian70" class="qian">	  
+	  <img src="./assets/img/qian/qian61.webp" loading="lazy" id="qian61" class="qian">
+	  <img src="./assets/img/qian/qian62.webp" loading="lazy" id="qian62" class="qian">
+	  <img src="./assets/img/qian/qian63.webp" loading="lazy" id="qian63" class="qian">
+	  <img src="./assets/img/qian/qian64.webp" loading="lazy" id="qian64" class="qian">
+	  <img src="./assets/img/qian/qian65.webp" loading="lazy" id="qian65" class="qian">
+	  <img src="./assets/img/qian/qian66.webp" loading="lazy" id="qian66" class="qian">
+	  <img src="./assets/img/qian/qian67.webp" loading="lazy" id="qian67" class="qian">
+	  <img src="./assets/img/qian/qian68.webp" loading="lazy" id="qian68" class="qian">
+	  <img src="./assets/img/qian/qian69.webp" loading="lazy" id="qian69" class="qian">
+	  <img src="./assets/img/qian/qian70.webp" loading="lazy" id="qian70" class="qian">	  
 	  
-	  <img src="./assets/img/qian/qian71.png" id="qian71" class="qian">
-	  <img src="./assets/img/qian/qian72.png" id="qian72" class="qian">
-	  <img src="./assets/img/qian/qian73.png" id="qian73" class="qian">
-	  <img src="./assets/img/qian/qian74.png" id="qian74" class="qian">
-	  <img src="./assets/img/qian/qian75.png" id="qian75" class="qian">
-	  <img src="./assets/img/qian/qian76.png" id="qian76" class="qian">
-	  <img src="./assets/img/qian/qian77.png" id="qian77" class="qian">
-	  <img src="./assets/img/qian/qian78.png" id="qian78" class="qian">
-	  <img src="./assets/img/qian/qian79.png" id="qian79" class="qian">
-	  <img src="./assets/img/qian/qian80.png" id="qian80" class="qian">	
+	  <img src="./assets/img/qian/qian71.webp" loading="lazy" id="qian71" class="qian">
+	  <img src="./assets/img/qian/qian72.webp" loading="lazy" id="qian72" class="qian">
+	  <img src="./assets/img/qian/qian73.webp" loading="lazy" id="qian73" class="qian">
+	  <img src="./assets/img/qian/qian74.webp" loading="lazy" id="qian74" class="qian">
+	  <img src="./assets/img/qian/qian75.webp" loading="lazy" id="qian75" class="qian">
+	  <img src="./assets/img/qian/qian76.webp" loading="lazy" id="qian76" class="qian">
+	  <img src="./assets/img/qian/qian77.webp" loading="lazy" id="qian77" class="qian">
+	  <img src="./assets/img/qian/qian78.webp" loading="lazy" id="qian78" class="qian">
+	  <img src="./assets/img/qian/qian79.webp" loading="lazy" id="qian79" class="qian">
+	  <img src="./assets/img/qian/qian80.webp" loading="lazy" id="qian80" class="qian">	
 
-	  <img src="./assets/img/qian/qian81.png" id="qian81" class="qian">
-	  <img src="./assets/img/qian/qian82.png" id="qian82" class="qian">
-	  <img src="./assets/img/qian/qian83.png" id="qian83" class="qian">
-	  <img src="./assets/img/qian/qian84.png" id="qian84" class="qian">
-	  <img src="./assets/img/qian/qian85.png" id="qian85" class="qian">
-	  <img src="./assets/img/qian/qian86.png" id="qian86" class="qian">
-	  <img src="./assets/img/qian/qian87.png" id="qian87" class="qian">
-	  <img src="./assets/img/qian/qian88.png" id="qian88" class="qian">
-	  <img src="./assets/img/qian/qian89.png" id="qian89" class="qian">
-	  <img src="./assets/img/qian/qian90.png" id="qian90" class="qian">	
+	  <img src="./assets/img/qian/qian81.webp" loading="lazy" id="qian81" class="qian">
+	  <img src="./assets/img/qian/qian82.webp" loading="lazy" id="qian82" class="qian">
+	  <img src="./assets/img/qian/qian83.webp" loading="lazy" id="qian83" class="qian">
+	  <img src="./assets/img/qian/qian84.webp" loading="lazy" id="qian84" class="qian">
+	  <img src="./assets/img/qian/qian85.webp" loading="lazy" id="qian85" class="qian">
+	  <img src="./assets/img/qian/qian86.webp" loading="lazy" id="qian86" class="qian">
+	  <img src="./assets/img/qian/qian87.webp" loading="lazy" id="qian87" class="qian">
+	  <img src="./assets/img/qian/qian88.webp" loading="lazy" id="qian88" class="qian">
+	  <img src="./assets/img/qian/qian89.webp" loading="lazy" id="qian89" class="qian">
+	  <img src="./assets/img/qian/qian90.webp" loading="lazy" id="qian90" class="qian">	
 
-	  <img src="./assets/img/qian/qian91.png" id="qian91" class="qian">
-	  <img src="./assets/img/qian/qian92.png" id="qian92" class="qian">
-	  <img src="./assets/img/qian/qian93.png" id="qian93" class="qian">
-	  <img src="./assets/img/qian/qian94.png" id="qian94" class="qian">
-	  <img src="./assets/img/qian/qian95.png" id="qian95" class="qian">
-	  <img src="./assets/img/qian/qian96.png" id="qian96" class="qian">
-	  <img src="./assets/img/qian/qian97.png" id="qian97" class="qian">
-	  <img src="./assets/img/qian/qian98.png" id="qian98" class="qian">
-	  <img src="./assets/img/qian/qian99.png" id="qian99" class="qian">
-	  <img src="./assets/img/qian/qian100.png" id="qian100" class="qian">
+	  <img src="./assets/img/qian/qian91.webp" loading="lazy" id="qian91" class="qian">
+	  <img src="./assets/img/qian/qian92.webp" loading="lazy" id="qian92" class="qian">
+	  <img src="./assets/img/qian/qian93.webp" loading="lazy" id="qian93" class="qian">
+	  <img src="./assets/img/qian/qian94.webp" loading="lazy" id="qian94" class="qian">
+	  <img src="./assets/img/qian/qian95.webp" loading="lazy" id="qian95" class="qian">
+	  <img src="./assets/img/qian/qian96.webp" loading="lazy" id="qian96" class="qian">
+	  <img src="./assets/img/qian/qian97.webp" loading="lazy" id="qian97" class="qian">
+	  <img src="./assets/img/qian/qian98.webp" loading="lazy" id="qian98" class="qian">
+	  <img src="./assets/img/qian/qian99.webp" loading="lazy" id="qian99" class="qian">
+	  <img src="./assets/img/qian/qian100.webp" loading="lazy" id="qian100" class="qian">
    </div>
 
 </div>
+<!-- Phones and tablets: sits right below the statue at the start, pointing to the steps underneath -->
+<button type="button" class="swipe-hint swipe-hint-start" id="startHint">
+	<svg class="chevrons-up" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></svg>
+	<span data-lang="en">Swipe up</span><span data-lang="zh">向上滑动</span>
+</button>
 </div>
+
+<!-- Phones and tablets: shown once a lot is drawn, while the button below is off screen -->
+<button type="button" class="swipe-hint" id="swipeHint" hidden>
+	<svg class="chevrons-up" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></svg>
+	<span data-lang="en">Swipe up to interpret lot no. <b class="hint-num"></b></span><span data-lang="zh">向上滑动，解第 <b class="hint-num"></b> 签</span>
+</button>
+
+<footer class="page-footer">
+	<span data-lang="en">Total lots drawn: </span><span data-lang="zh">求签总数：</span><span class="counter" id="counterValue">0</span>
+</footer>
 
 
 <script>
@@ -573,12 +595,12 @@ img {
 	
 	function touchstart(){
 		console.log("touch start");
-		playSound();
+		if (flowState === "ready") playSound();
 	}
 	
 	function mousedown(){
 		console.log("mouse down");
-		playSound();
+		if (flowState === "ready") playSound();
 	}
 	
 
@@ -608,18 +630,20 @@ img {
 		} else if (flowState === "drawn") {
 			setCta("Interpret lot no. " + random_num, "解第 " + random_num + " 签");
 		} else {
-			setCta("Shake the flask", "摇签");
+			setCta("Draw Your Lot", "摇签");
 		}
 	}
 
 	function flowShaking() {
 		flowState = "shaking";
+		$("#startHint").prop("hidden", true);
 		updateFlow();
 	}
 
 	function flowDrawn() {
 		flowState = "drawn";
 		updateFlow();
+		updateHint();
 	}
 
 	function drawLot() {
@@ -649,9 +673,37 @@ img {
 	// The drawn stick links to its lot too
 	$(".qian").on("click", openLot);
 
+	// Once a lot is out, the flask no longer shakes; tapping it opens the lot (its image overlaps the stick)
+	$("#item").on("click", function () {
+		if (flowState === "drawn") openLot();
+	});
+
+	// Swipe-up hint: visible while a drawn lot's button is off screen
+	var ctaInView = false;
+
+	function updateHint() {
+		$(".hint-num").text(random_num);
+		$("#swipeHint").prop("hidden", flowState !== "drawn" || ctaInView);
+	}
+
+	new IntersectionObserver(function (entries) {
+		ctaInView = entries[entries.length - 1].isIntersecting;
+		updateHint();
+	}, { threshold: 0.5 }).observe(document.getElementById("flowCta"));
+
+	$("#swipeHint").on("click", function () {
+		document.getElementById("flowCta").scrollIntoView({ behavior: "smooth", block: "center" });
+	});
+
+	$("#startHint").on("click", function () {
+		document.getElementById("flowSteps").scrollIntoView({ behavior: "smooth", block: "start" });
+	});
+
 	updateFlow();
 
     function dragStart(e) {
+	 // One draw per visit: ignore touches while shaking or once the lot is out
+	 if (flowState !== "ready") return;
 	 console.log("drag start")
 	 document.getElementById(qian+random_num).style.display = "none";
 	 flowShaking();
@@ -673,6 +725,8 @@ img {
     }
 
     function dragEnd(e) {
+	    // Phones send mouse events after a tap; only the press that started the draw may end it
+	    if (e && !active) return;
 	    console.log("drag end")
 		active = false;
 

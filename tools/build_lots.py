@@ -67,7 +67,7 @@ def verse(items):
     return grid + lines(items[4:])
 
 
-def page(title, body, depth_css="assets/lots.css?v=4", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
+def page(title, body, depth_css="assets/lots.css?v=6", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
     # Bootstrap loads before lots.css so the sheet styles keep the last word
     bootstrap_css = '<link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">\n' if bootstrap else ""
     return f"""<!doctype html>
@@ -78,6 +78,7 @@ def page(title, body, depth_css="assets/lots.css?v=4", lang_js="../assets/js/lan
 <title>{escape(title)}</title>
 {bootstrap_css}<link rel="stylesheet" href="{depth_css}">
 <script src="{lang_js}"></script>
+<script src="../assets/js/scroll-top.js"></script>
 {extra_head}</head>
 <body>
 <header class="topbar">
@@ -135,6 +136,13 @@ def ama_topic(title, example):
     )
 
 
+def ama_photo(alt):
+    return (
+        f'<div class="ama-photo mb-3"><img src="../AMA-pix.webp" width="1000" height="750" '
+        f'loading="lazy" alt="{escape(alt)}"></div>'
+    )
+
+
 # PLACEHOLDER: Ask-Me-Anything promo, wording taken from the AMA pages linked below. Session dates left out on purpose.
 AMA = f"""<!-- PLACEHOLDER: Ask Me Anything (AMA) section -->
 <section class="ama my-4 p-4 rounded" id="ama">
@@ -142,6 +150,7 @@ AMA = f"""<!-- PLACEHOLDER: Ask Me Anything (AMA) section -->
     <p class="ama-eyebrow text-uppercase small font-weight-bold mb-1">Questions your lot didn't answer?</p>
     <h2 class="h4 font-weight-bold mb-2">Ask Me Anything (AMA) on Buddhism</h2>
     <p class="mb-3">A free 2-hour practical conversation about work, family and the thoughts you carry home. Not a religious commitment. Ask live, or submit questions anonymously from your phone.</p>
+    {ama_photo("A speaker answering questions from the audience at an AMA session")}
     <div class="row">
       {ama_topic("Managing Relationships", "Dealing with a difficult boss or colleague, and improving communication with a partner.")}
       {ama_topic("Sickness and Death", "Coping with grief, and talking about death with family.")}
@@ -154,6 +163,7 @@ AMA = f"""<!-- PLACEHOLDER: Ask Me Anything (AMA) section -->
     <p class="ama-eyebrow small font-weight-bold mb-1">签文之外，还有疑问？</p>
     <h2 class="h4 font-weight-bold mb-2">AMA 佛法问答华语讲座</h2>
     <p class="mb-3">来参加我们的开放对话，分享佛法智慧，学习如何用新视角看待挑战。实用智慧，无关信仰。你可以现场发言提问，也可以通过匿名平台实时提交问题。</p>
+    {ama_photo("AMA 佛法问答讲座现场交流")}
     <div class="row">
       {ama_topic("事业瓶颈与职场焦虑", "加班文化依旧，体力却不如从前，健康开始亮红灯。")}
       {ama_topic("婚姻倦怠与孤独感", "夫妻变成“室友”，为柴米油盐争吵，却不再交心。")}
