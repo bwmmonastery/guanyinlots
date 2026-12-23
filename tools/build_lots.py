@@ -67,7 +67,7 @@ def verse(items):
     return grid + lines(items[4:])
 
 
-def page(title, body, depth_css="assets/lots.css?v=8", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
+def page(title, body, depth_css="assets/lots.css?v=21", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
     # Bootstrap loads before lots.css so the sheet styles keep the last word
     bootstrap_css = '<link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">\n' if bootstrap else ""
     return f"""<!doctype html>
@@ -83,7 +83,7 @@ def page(title, body, depth_css="assets/lots.css?v=8", lang_js="../assets/js/lan
 <body>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="../index1.html">{both("Guan Yin Divine Lots", "观音灵签")}</a>
+    <a class="brand" href="../index1.html"><img class="brand-logo" src="../assets/img/bwm-logo-gold.webp" width="191" height="207" alt="吉祥宝聚寺 BW Monastery"><span class="brand-name"><img src="../assets/img/guanyin-qian-title.webp" width="432" height="142" alt="观音签"><span class="brand-sub">Guan Yin Divine Lots</span></span></a>
     <nav>
       <a class="btn primary" href="../index1.html">{both("Draw a lot", "求签")}</a>
       <a class="btn" href="{DONATION_URL}" target="_blank" rel="noopener">{both("Offerings", "供养")}</a>
@@ -194,9 +194,9 @@ def rows(pairs):
 
 # Red cloud motif for the interpretation box corners, defined once per page and reused four times
 CLOUD_SYMBOL = """<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="cloud" viewBox="0 0 64 64">
-    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">
-      <path d="M3 61V27C3 13 13 3 27 3h34"/>
+  <symbol id="cloud" viewBox="1.5 1.5 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+      <path d="M3 67V27C3 13 13 3 27 3h40"/>
       <path d="M12 52V30c0-10 8-18 18-18h22"/>
       <path d="M22 40a8 8 0 1 1 8 8a4.5 4.5 0 1 1 4.5-4.5"/>
       <path d="M40 22a6 6 0 1 1 6 6"/>
@@ -209,10 +209,9 @@ CLOUD_SYMBOL = """<svg width="0" height="0" style="position:absolute" aria-hidde
 CORNERS = "".join(f'<svg class="corner {c}" aria-hidden="true"><use href="#cloud"/></svg>' for c in ("tl", "tr", "bl", "br"))
 
 
-def sheet(lang, n, banner, lot_line, oracle_rows, interp_rows):
-    """One printed lot sheet: banner, lot line, oracle box, interpretation box, page number."""
+def sheet(lang, n, lot_line, oracle_rows, interp_rows):
+    """One printed lot sheet: lot line, oracle box, interpretation box, page number."""
     return f"""<article class="sheet sheet-{lang}" data-lang="{lang}">
-  {banner}
   <h1 class="lot-line">{lot_line}</h1>
   <div class="oracle-frame"><table class="oracle">{rows(oracle_rows)}</table></div>
   <div class="interp">{CORNERS}<table>{rows(interp_rows)}</table></div>
@@ -225,8 +224,6 @@ def lot_page(lot):
 
     zh_sheet = sheet(
         "zh", n,
-        '<div class="banner-zh" role="img" aria-label="观音灵签">'
-        '<span>观</span><i></i><span>音</span><i></i><span>灵</span><i></i><span>签</span></div>',
         f'第 <b>{n}</b> 签<span class="gap"></span>吉凶：<b>{escape(zh["grade"])}</b>',
         [
             ("签诗", f'<div class="verse">{verse(zh["poem"])}</div>'),
@@ -243,7 +240,6 @@ def lot_page(lot):
 
     en_sheet = sheet(
         "en", n,
-        '<div class="banner-en"><span>Goddess Of Mercy Divine Lots</span></div>',
         f'<span>Lot: <b>{n}</b></span><span class="gap"></span><span>Prophecy: <b>{escape(en["grade"])}</b></span>',
         [
             ("Lot Verse", f'<div class="verse">{lines(en["verse"])}</div>'),

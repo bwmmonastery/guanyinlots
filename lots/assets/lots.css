@@ -56,15 +56,12 @@ a { color: var(--red); }
 
 /* Lot sheet: mirrors the printed lot pages (assets/img/lot/lotC{n}.jpg / lotE{n}.jpg) */
 .sheet {
-  --sheet-red: #d0021b;
-  --poem-red: #c4161c;
-  --cream: #fbfae8;
+  --sheet-accent: #856404;
+  --poem-accent: #856404;
+  --cream: var(--gwbi-paper);
   --frame-gold: #c99a3c;
   --frame-green: #17705e;
-  --rule-green: #cdeee4;
-  --rule-pink: #f2c4c4;
-  --banner-blue: #10306b;
-  --banner-yellow: #ffe600;
+  --rule-gold: rgba(167, 129, 26, .28);
   max-width: 760px; margin: 24px auto 0; padding: 28px 24px 16px;
   background: #fff; box-shadow: var(--shadow);
 }
@@ -72,47 +69,12 @@ a { color: var(--red); }
 .sheet-en { font-family: Calibri, Carlito, "Segoe UI", system-ui, sans-serif; }
 .sheet p { margin: 0; }
 
-/* 1. Banner */
-.banner-zh { display: flex; justify-content: center; align-items: center; gap: 0; margin: 4px 0 18px; }
-.banner-zh span {
-  position: relative; z-index: 0; display: grid; place-items: center;
-  width: 84px; height: 84px;
-  color: var(--banner-yellow); font-size: 50px; font-weight: 700; line-height: 1;
-  text-shadow: 0 2px 0 #7d0409;
-}
-/* navy diamond peeking out behind the red disc, as on the printed banner */
-.banner-zh span::before, .banner-zh span::after { content: ""; position: absolute; }
-.banner-zh span::before {
-  z-index: -2; inset: 8px;
-  background: var(--banner-blue); border: 2px solid #f2c24f; transform: rotate(45deg);
-}
-.banner-zh span::after {
-  z-index: -1; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle at 50% 40%, #e8282a, #a5070f 72%);
-  border: 3px solid #f2c24f; box-shadow: inset 0 0 0 2px #7d0409;
-}
-.banner-zh i {
-  width: 14px; height: 14px; margin: 0 -2px; z-index: 1;
-  background: var(--banner-blue); border: 2px solid #f2c24f; transform: rotate(45deg);
-}
-.banner-en { margin: 4px 0 18px; padding: 0 22px; position: relative; text-align: center; }
-.banner-en::before {
-  content: ""; position: absolute; inset: 6px 0;
-  border-radius: 999px; border: 4px solid #f5d33b;
-  background: repeating-linear-gradient(#173f9e 0 6px, #f5d33b 6px 9px);
-}
-.banner-en span {
-  position: relative; display: block; padding: 8px 18px;
-  background: linear-gradient(#e3101b, #a5040c); border: 4px solid #f5d33b; border-radius: 6px;
-  color: #fff; font-size: clamp(22px, 5.4vw, 40px); font-weight: 600; letter-spacing: .01em; line-height: 1.2;
-}
-
 /* 2. Lot line */
 .lot-line {
   display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap;
   margin: 0 0 16px; font-size: 40px; font-weight: 700; line-height: 1.3; color: #111;
 }
-.lot-line b { color: var(--sheet-red); }
+.lot-line b { color: var(--sheet-accent); }
 .lot-line .gap { display: inline-block; width: 1.6em; }
 .sheet-en .lot-line { font-size: 32px; justify-content: space-around; }
 
@@ -121,33 +83,36 @@ a { color: var(--red); }
 .sheet th { width: 22%; padding: 14px 10px; font-weight: 700; text-align: center; vertical-align: middle; }
 .sheet td { padding: 14px 18px; vertical-align: middle; }
 
-/* 3. Oracle box: gold outer frame, green inner border, cream ground */
+/* 3. Oracle box: gold frame, off-white ground */
 .oracle-frame {
   padding: 5px; margin-bottom: 18px;
   background: linear-gradient(135deg, #e7c46a, var(--frame-gold) 40%, #f0d27e 60%, #b5852c);
   outline: 1px solid #a8792a; outline-offset: -3px;
 }
-.oracle { background: var(--cream); border: 5px solid var(--frame-green); }
-.oracle tr + tr { border-top: 2px solid var(--rule-green); }
-.oracle th { border-right: 2px solid var(--rule-green); font-size: 26px; color: #111; letter-spacing: .1em; }
+.oracle { background: var(--cream); border: 0; }
+.oracle tr + tr { border-top: 1px solid var(--rule-gold); }
+.oracle th { border-right: 1px solid var(--rule-gold); font-size: 26px; color: #111; letter-spacing: .1em; }
 .oracle td { text-align: center; font-size: 26px; font-weight: 700; line-height: 1.5; }
-.oracle .verse { color: var(--poem-red); font-size: 30px; letter-spacing: .12em; }
+.oracle .verse { color: var(--poem-accent); font-size: 30px; letter-spacing: .12em; }
 .oracle .verse-lines { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; column-gap: 1.2em; }
 .oracle .verse-lines span { white-space: nowrap; }
 .oracle .jieyue p { font-size: 18px; font-weight: 400; margin-top: 4px; }
-.sheet-en .oracle th { color: var(--frame-green); font-size: 24px; letter-spacing: 0; line-height: 1.25; }
+.sheet-en .oracle th { font-size: 24px; letter-spacing: 0; line-height: 1.25; }
 .sheet-en .oracle td { font-size: 21px; font-weight: 400; line-height: 1.4; }
 .sheet-en .oracle .verse { font-size: 21px; font-weight: 700; letter-spacing: 0; }
 
-/* 4. Interpretation box: thin red frame with cloud corners */
-.interp { position: relative; padding: 22px 18px; border: 3px solid var(--sheet-red); border-radius: 2px; }
-.interp .corner { position: absolute; width: 58px; height: 58px; color: var(--sheet-red); background: #fff; }
-.interp .tl { top: -10px; left: -10px; }
-.interp .tr { top: -10px; right: -10px; transform: scaleX(-1); }
-.interp .bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
-.interp .br { bottom: -10px; right: -10px; transform: scale(-1); }
-.interp tr + tr { border-top: 2px solid var(--rule-pink); }
-.interp th { border-right: 2px solid var(--rule-pink); font-size: 26px; color: #111; letter-spacing: .1em; }
+/* 4. Interpretation box: thin gold frame with cloud corners.
+   The corner art's outer line is 3 of 64 units thick and sits on its edge, so at 64px it covers the 3px border
+   exactly. Size, offset and border width must scale together. */
+.interp { --corner-offset: -3px; position: relative; padding: 32px 18px; border: 3px solid var(--frame-gold); border-radius: 2px; }
+.interp .corner { position: absolute; width: 64px; height: 64px; color: var(--frame-gold); background: #fff; }
+.interp table { position: relative; z-index: 1; } /* text stays above the corners' white backing */
+.interp .tl { top: var(--corner-offset); left: var(--corner-offset); }
+.interp .tr { top: var(--corner-offset); right: var(--corner-offset); transform: scaleX(-1); }
+.interp .bl { bottom: var(--corner-offset); left: var(--corner-offset); transform: scaleY(-1); }
+.interp .br { bottom: var(--corner-offset); right: var(--corner-offset); transform: scale(-1); }
+.interp tr + tr { border-top: 1px solid var(--rule-gold); }
+.interp th { border-right: 1px solid var(--rule-gold); font-size: 26px; color: #111; letter-spacing: .1em; }
 .interp td { font-size: 19px; line-height: 1.75; letter-spacing: .06em; }
 .sheet-en .interp th { font-size: 22px; letter-spacing: 0; line-height: 1.3; }
 .sheet-en .interp td { font-size: 18px; line-height: 1.55; letter-spacing: 0; }
@@ -164,9 +129,6 @@ a { color: var(--red); }
 
 @media (max-width: 600px) {
   .sheet { padding: 18px 10px 10px; margin-top: 12px; }
-  .banner-zh span { width: 60px; height: 60px; font-size: 34px; }
-  .banner-zh span::before { inset: 6px; }
-  .banner-zh i { width: 10px; height: 10px; }
   .lot-line { font-size: 28px; }
   .sheet-en .lot-line { font-size: 22px; }
   .sheet th { width: 4.2em; padding: 10px 6px; }
@@ -177,8 +139,8 @@ a { color: var(--red); }
   .oracle .verse { font-size: 18px; letter-spacing: .02em; }
   .oracle .verse-lines { column-gap: .8em; }
   .sheet-en .oracle td, .sheet-en .oracle .verse { font-size: 16px; }
-  .interp { padding: 16px 8px; }
-  .interp .corner { width: 38px; height: 38px; }
+  .interp { --corner-offset: -2px; padding: 24px 8px; border-width: 2px; }
+  .interp .corner { width: 43px; height: 43px; }
   .interp td { font-size: 16px; letter-spacing: .02em; }
   .sheet-en .interp td { font-size: 15px; }
 }
@@ -262,6 +224,13 @@ a { color: var(--gwbi-gold-deep); }
 .topbar { background: rgba(249, 248, 244, 0.96); backdrop-filter: none; border-bottom: var(--gwbi-hairline) solid var(--gwbi-line-soft); }
 .topbar .wrap { min-height: 72px; }
 .brand { font-family: var(--gwbi-font-display); font-size: 1.625rem; font-weight: var(--gwbi-weight-thin); letter-spacing: 0.04em; color: var(--gwbi-gold); }
+/* Monastery logo, then 观音签 with the English name underneath (both images cut from the statue artwork) */
+.brand { display: inline-flex; align-items: center; gap: 14px; text-align: center; line-height: 1; }
+.brand img { display: block; width: 160px; height: auto; }
+/* The characters stretch to exactly the width of the line below them */
+.brand-name img { width: 0; min-width: 100%; }
+.brand .brand-logo { width: 70px; }
+.brand-sub { display: block; margin-top: 6px; font-size: 1.125rem; font-weight: var(--gwbi-weight-regular); letter-spacing: 0; white-space: nowrap; color: var(--gwbi-gold-deep); }
 
 /* Hairline caps buttons */
 .btn {
