@@ -67,18 +67,6 @@ def verse(items):
     return grid + lines(items[4:])
 
 
-# Google Tag Manager, on every page (the hand-written pages carry the same snippet)
-GTM = """<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NNCR6FV3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- End Google Tag Manager -->
-"""
-
-
 def page(title, body, depth_css="assets/lots.css?v=22", lang_js="../assets/js/lang.js", extra_head="", bootstrap=False):
     # Bootstrap loads before lots.css so the sheet styles keep the last word
     bootstrap_css = '<link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">\n' if bootstrap else ""
@@ -87,7 +75,7 @@ def page(title, body, depth_css="assets/lots.css?v=22", lang_js="../assets/js/la
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{GTM}<title>{escape(title)}</title>
+<title>{escape(title)}</title>
 {bootstrap_css}<link rel="stylesheet" href="{depth_css}">
 <script src="{lang_js}"></script>
 <script src="../assets/js/scroll-top.js"></script>
